@@ -214,16 +214,16 @@
     function updateCalc() {
       if (!outEl || !monthlyInput || !hwInput || !powerInput) return;
 
-      var monthly = parseFloat(monthlyInput.value) || 0;
-      var hw = parseFloat(hwInput.value) || 0;
-      var power = parseFloat(powerInput.value) || 0;
+      var monthly = Math.max(0, parseFloat(monthlyInput.value) || 0);
+      var hw = Math.max(0, parseFloat(hwInput.value) || 0);
+      var power = Math.max(0, parseFloat(powerInput.value) || 0);
 
       if (monthly <= 0) {
         outEl.innerHTML = 'Enter what you pay each month to calculate your savings.';
         return;
       }
 
-      var net = monthly - power;
+      var net = Math.round((monthly - power) * 100) / 100;
 
       if (net <= 0) {
         outEl.innerHTML = '<strong>No savings:</strong> electricity ($' + power + '/month) costs as much as or more than your current subscription ($' + monthly + '/month).';
@@ -233,18 +233,22 @@
       var annual = Math.round(net * 12);
 
       if (hw <= 0) {
-        outEl.innerHTML = '<strong>Breaks even immediately.</strong> You save <strong>$' + net + '</strong> a month (about <strong>$' + annual + '</strong> a year) after electricity.';
+        outEl.innerHTML = '<strong>Breaks even immediately.</strong> You save <strong>$' + net + '</strong> a month (about <strong>$' + annual.toLocaleString() + '</strong> a year) after electricity.';
         return;
       }
 
       var months = Math.ceil(hw / net);
+      if (months > 1200) {
+        outEl.innerHTML = 'At these numbers the hardware <strong>never realistically pays for itself</strong> (more than 100 years).';
+        return;
+      }
       if (months === 1) {
-        outEl.innerHTML = 'Hardware pays for itself in <strong>1 month</strong>. After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual + '</strong> a year).';
+        outEl.innerHTML = 'Hardware pays for itself in <strong>1 month</strong>. After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual.toLocaleString() + '</strong> a year).';
       } else if (months < 12) {
-        outEl.innerHTML = 'Hardware pays for itself in <strong>' + months + ' months</strong>. After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual + '</strong> a year).';
+        outEl.innerHTML = 'Hardware pays for itself in <strong>' + months + ' months</strong>. After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual.toLocaleString() + '</strong> a year).';
       } else {
         var years = (months / 12).toFixed(1).replace(/\.0$/, '');
-        outEl.innerHTML = 'Hardware pays for itself in <strong>' + months + ' months</strong> (about <strong>' + years + ' years</strong>). After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual + '</strong> a year).';
+        outEl.innerHTML = 'Hardware pays for itself in <strong>' + months + ' months</strong> (about <strong>' + years + ' years</strong>). After that, you save <strong>$' + net + '</strong> a month (about <strong>$' + annual.toLocaleString() + '</strong> a year).';
       }
     }
 
@@ -293,16 +297,16 @@
     function updateFullCalc() {
       if (!fResultEl || !fMonthlyInput || !fHwInput || !fPowerInput) return;
 
-      var monthly = parseFloat(fMonthlyInput.value) || 0;
-      var hw = parseFloat(fHwInput.value) || 0;
-      var power = parseFloat(fPowerInput.value) || 0;
+      var monthly = Math.max(0, parseFloat(fMonthlyInput.value) || 0);
+      var hw = Math.max(0, parseFloat(fHwInput.value) || 0);
+      var power = Math.max(0, parseFloat(fPowerInput.value) || 0);
 
       if (monthly <= 0) {
         fResultEl.innerHTML = '<p style="margin:0;">Enter your monthly subscription fee to calculate your comparative costs.</p>';
         return;
       }
 
-      var netMonthly = monthly - power;
+      var netMonthly = Math.round((monthly - power) * 100) / 100;
       var paidYear1 = monthly * 12;
       var localYear1 = hw + (power * 12);
       var diffYear1 = paidYear1 - localYear1;
@@ -318,7 +322,9 @@
         breakEvenSentence = 'Because you are using hardware you already own ($0 cost), you <strong>break even immediately</strong> from your very first month.';
       } else {
         var months = Math.ceil(hw / netMonthly);
-        if (months === 1) {
+        if (months > 1200) {
+          breakEvenSentence = 'At these numbers the hardware <strong>never realistically pays for itself</strong> (more than 100 years).';
+        } else if (months === 1) {
           breakEvenSentence = 'Your hardware investment pays for itself in <strong>1 month</strong>.';
         } else if (months < 12) {
           breakEvenSentence = 'Your hardware investment pays for itself in <strong>' + months + ' months</strong>.';
@@ -433,9 +439,14 @@
           runsSlowly = '32B models during extended multi-turn conversations.';
           willNotFit = '70B models.';
           startingModel = '<code>qwen3:14b</code> or <code>gemma4:26b</code>.';
+        } else if (ram <= 48) {
+          runsWell = '30B to 32B models with full speed and deep context windows.';
+          runsSlowly = '70B models (a very tight fit on 48 GB; 64 GB or more is the comfortable size).';
+          willNotFit = 'Models over 70 billion parameters.';
+          startingModel = '<code>gemma4:31b</code> (about 20 GB download) or <code>qwen3:30b</code>.';
         } else {
           runsWell = '30B to 32B models with full speed and deep context windows.';
-          runsSlowly = '70B models (on 48 GB; will run comfortably on 64 GB+).';
+          runsSlowly = '70B models (they fit, but answer noticeably slower than 32B models).';
           willNotFit = 'Models over 70 billion parameters.';
           startingModel = '<code>gemma4:31b</code> (about 20 GB download) or <code>qwen3:30b</code>.';
         }
@@ -479,7 +490,7 @@
           startingModel = '<code>qwen3:4b</code> (2.5 GB download).';
         } else if (ram <= 16) {
           runsWell = '4B and 8B models (functional for writing and notes, slower than GPU).';
-          runsSlowly = '14B models (will answer at 1 to 3 words per second).';
+          runsSlowly = '14B models (they work, but answer a few words at a time).';
           willNotFit = '30B models and larger.';
           startingModel = '<code>qwen3:8b</code> (5.2 GB download).';
         } else {

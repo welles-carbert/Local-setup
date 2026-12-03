@@ -57,7 +57,7 @@
      "name": "How much electricity does running local AI consume?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For typical desktop usage (a few hours of daily interaction), an Apple Silicon Mac adds around $1 to $2 per month to your electric bill. A desktop PC with a dedicated NVIDIA GPU running several hours daily adds approximately $3 to $7 per month depending on local utility rates."
+      "text": "It depends on your computer and your power rate, so work it out from your own bill: watts while the model is answering, times hours a day, times 30, divided by 1,000, times your price per kWh. For example, a PC drawing 400 W for 2 hours a day uses 24 kWh a month, which is $4.80 at 20 cents per kWh. A laptop or Mac draws far less, so its cost is a fraction of that."
      }
     },
     {
@@ -65,7 +65,7 @@
      "name": "Is it financially smart to buy a new computer just to avoid a $20 subscription?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Spending $1,000 to $2,000 on new hardware takes 4 to 8 years to break even against a standard $20-per-month plan. New hardware only makes financial sense if you are upgrading for general computing needs or replacing heavy $100 to $200 per month plans."
+      "text": "No. Spending $1,000 to $2,000 on new hardware takes roughly 4 to 8 years to break even against a standard $20-per-month plan. New hardware only makes financial sense if you are upgrading for general computing needs or replacing heavy $100 to $200 per month plans."
      }
     },
     {
@@ -81,7 +81,7 @@
      "name": "How does pay-as-you-go API usage compare to subscriptions?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "If you occasionally need frontier cloud models, paying per token through an API provider often costs $1 to $5 per month for light use, compared to a flat $20 subscription."
+      "text": "If you only occasionally need a top cloud model, paying per use through a provider's API can cost less than a flat $20 subscription, because you pay only for what you send. Check the provider's API pricing page and estimate from your own usage."
      }
     }
    ]
@@ -140,14 +140,15 @@
       <tbody>
         <tr><td>Claude Pro (monthly)</td><td>$20</td><td>$240</td></tr>
         <tr><td>Claude Pro (annual)</td><td>about $17</td><td>$200</td></tr>
-        <tr><td>Claude Team / Max (5x tier)</td><td>$100</td><td>$1,200</td></tr>
-        <tr><td>Claude Max (20x tier)</td><td>$200</td><td>$2,400</td></tr>
+        <tr><td>Claude Max</td><td>$100</td><td>$1,200</td></tr>
+        <tr><td>Claude Ultra</td><td>$200</td><td>$2,400</td></tr>
         <tr><td>ChatGPT Plus</td><td>$20</td><td>$240</td></tr>
-        <tr><td>ChatGPT Pro (power user tier)</td><td>$200</td><td>$2,400</td></tr>
+        <tr><td>ChatGPT Pro 100</td><td>$100</td><td>$1,200</td></tr>
+        <tr><td>ChatGPT Pro 200</td><td>$200</td><td>$2,400</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="meta">US pricing references checked October 2026. Verify current rates on provider pricing pages.</p>
+  <p class="meta">US list prices from <a href="https://claude.com/pricing" rel="noopener">claude.com/pricing</a> and <a href="https://chatgpt.com/pricing/" rel="noopener">chatgpt.com/pricing</a>, checked December 3, 2026. Plans change often, so check before you cancel anything.</p>
 </section>
 
 <section id="zero-dollar">
@@ -183,9 +184,9 @@
         <select id="calc-plan">
           <option value="">Choose a plan, or enter below</option>
           <option value="20">$20 a month (Claude Pro / ChatGPT Plus)</option>
-          <option value="17">$17 a month (Annual Pro plan)</option>
-          <option value="100">$100 a month (Heavy tier / Team)</option>
-          <option value="200">$200 a month (Max / Pro tier)</option>
+          <option value="17">$17 a month (Claude Pro, billed yearly)</option>
+          <option value="100">$100 a month (Claude Max / ChatGPT Pro 100)</option>
+          <option value="200">$200 a month (Claude Ultra / ChatGPT Pro 200)</option>
         </select>
       </div>
       <div>
@@ -220,16 +221,16 @@
 <section id="faq">
   <h2>Frequently asked questions</h2>
   <h3>How much electricity does running local AI consume?</h3>
-  <p>For typical desktop usage (a few hours of daily interaction), an Apple Silicon Mac adds around $1 to $2 per month to your electric bill. A desktop PC with a dedicated NVIDIA GPU running several hours daily adds approximately $3 to $7 per month depending on local utility rates.</p>
+  <p>It depends on your computer and your power rate, so work it out from your own bill: watts while the model is answering, times hours a day, times 30, divided by 1,000, times your price per kWh. For example, a PC drawing 400 W for 2 hours a day uses 24 kWh a month, which is $4.80 at 20 cents per kWh. A laptop or Mac draws far less, so its cost is a fraction of that.</p>
 
   <h3>Is it financially smart to buy a new computer just to avoid a $20 subscription?</h3>
-  <p>No. Spending $1,000 to $2,000 on new hardware takes 4 to 8 years to break even against a standard $20-per-month plan. New hardware only makes financial sense if you are upgrading for general computing needs or replacing heavy $100 to $200 per month plans.</p>
+  <p>No. Spending $1,000 to $2,000 on new hardware takes roughly 4 to 8 years to break even against a standard $20-per-month plan. New hardware only makes financial sense if you are upgrading for general computing needs or replacing heavy $100 to $200 per month plans.</p>
 
   <h3>Are there any hidden recurring fees with local AI?</h3>
   <p>No. Ollama, Open WebUI, and open-weight models are completely free to use. There are no monthly maintenance charges or recurring license fees.</p>
 
   <h3>How does pay-as-you-go API usage compare to subscriptions?</h3>
-  <p>If you occasionally need frontier cloud models, paying per token through an API provider often costs $1 to $5 per month for light use, compared to a flat $20 subscription.</p>
+  <p>If you only occasionally need a top cloud model, paying per use through a provider's API can cost less than a flat $20 subscription, because you pay only for what you send. Check the provider's API pricing page and estimate from your own usage.</p>
 </section>
 
 <!-- AD SPOT 3 of 3: paste ad code inside this div -->

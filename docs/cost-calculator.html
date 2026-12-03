@@ -52,7 +52,7 @@
      "name": "How much electricity does running a local AI model actually consume?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For typical desktop use (1 to 3 hours of active generation daily), an Apple Silicon Mac adds approximately $1 to $2 per month to your electric bill. A desktop PC with a dedicated NVIDIA graphics card adds approximately $3 to $7 per month depending on your local kilowatt-hour rate."
+      "text": "It depends on your computer and your power rate, so work it out from your own bill: watts while the model is answering, times hours a day, times 30, divided by 1,000, times your price per kWh. For example, a PC drawing 400 W for 2 hours a day uses 24 kWh a month, which is $4.80 at 20 cents per kWh. A laptop or Mac draws far less, so its cost is a fraction of that."
      }
     },
     {
@@ -68,7 +68,7 @@
      "name": "What if I only use AI tools occasionally throughout the week?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "If you only need AI assistance a few times a week, a flat $20 monthly subscription is poor value. Running a free model on your current computer costs zero dollars, while pay-as-you-go API credits typically cost less than $1 per month for light use."
+      "text": "If you only need AI assistance a few times a week, a flat $20 monthly subscription is poor value. Running a free model on your current computer costs nothing extra, and pay-as-you-go API access can cost less than a subscription when you use it lightly."
      }
     }
    ]
@@ -108,9 +108,9 @@
       <select id="fcalc-plan">
         <option value="">Choose a plan, or type below</option>
         <option value="20" selected>$20 / month (Claude Pro or ChatGPT Plus)</option>
-        <option value="17">$17 / month (Claude Pro annual plan)</option>
-        <option value="100">$100 / month (Claude Team / Max 5x tier)</option>
-        <option value="200">$200 / month (Claude Max 20x / ChatGPT Pro)</option>
+        <option value="17">$17 / month (Claude Pro, billed yearly)</option>
+        <option value="100">$100 / month (Claude Max or ChatGPT Pro 100)</option>
+        <option value="200">$200 / month (Claude Ultra or ChatGPT Pro 200)</option>
       </select>
     </div>
     <div>
@@ -132,7 +132,7 @@
   </div>
 
   <div class="note" style="margin-top:18px;">
-    <p><strong>Note on electricity:</strong> the $3 default is an example for a machine running 1 to 2 hours of daily model generation. Enter $0 if you want to compare subscription fees against hardware only.</p>
+    <p><strong>Note on electricity:</strong> the $3 default is only a starting example. Work out your own from the electricity question below. Enter $0 if you want to compare subscription fees against hardware only.</p>
   </div>
 </section>
 
@@ -148,26 +148,27 @@
       <tbody>
         <tr><td>Claude Pro (monthly)</td><td>$20</td><td>$240</td><td>$480</td></tr>
         <tr><td>Claude Pro (annual)</td><td>about $17</td><td>$200</td><td>$400</td></tr>
-        <tr><td>Claude Team / Max (5x tier)</td><td>$100</td><td>$1,200</td><td>$2,400</td></tr>
-        <tr><td>Claude Max (20x tier)</td><td>$200</td><td>$2,400</td><td>$4,800</td></tr>
+        <tr><td>Claude Max</td><td>$100</td><td>$1,200</td><td>$2,400</td></tr>
+        <tr><td>Claude Ultra</td><td>$200</td><td>$2,400</td><td>$4,800</td></tr>
         <tr><td>ChatGPT Plus</td><td>$20</td><td>$240</td><td>$480</td></tr>
-        <tr><td>ChatGPT Pro (power tier)</td><td>$200</td><td>$2,400</td><td>$4,800</td></tr>
+        <tr><td>ChatGPT Pro 100</td><td>$100</td><td>$1,200</td><td>$2,400</td></tr>
+        <tr><td>ChatGPT Pro 200</td><td>$200</td><td>$2,400</td><td>$4,800</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="meta">List prices checked October 2026. Verify current terms on each provider's official pricing page.</p>
+  <p class="meta">US list prices from <a href="https://claude.com/pricing" rel="noopener">claude.com/pricing</a> and <a href="https://chatgpt.com/pricing/" rel="noopener">chatgpt.com/pricing</a>, checked December 3, 2026. Plans change often, so check before you cancel anything.</p>
 </section>
 
 <section id="faq">
   <h2>Frequently asked questions</h2>
   <h3>How much electricity does running a local AI model actually consume?</h3>
-  <p>For typical desktop use (1 to 3 hours of active generation daily), an Apple Silicon Mac adds approximately $1 to $2 per month to your electric bill. A desktop PC with a dedicated NVIDIA graphics card adds approximately $3 to $7 per month depending on your local kilowatt-hour rate.</p>
+  <p>It depends on your computer and your power rate, so work it out from your own bill: watts while the model is answering, times hours a day, times 30, divided by 1,000, times your price per kWh. For example, a PC drawing 400 W for 2 hours a day uses 24 kWh a month, which is $4.80 at 20 cents per kWh. A laptop or Mac draws far less, so its cost is a fraction of that.</p>
 
   <h3>Does hardware lose value over two years?</h3>
   <p>Yes, computer hardware depreciates over time. However, unlike subscription fees which leave you with nothing once cancelled, physical computers retain resale value and can perform general desktop tasks, gaming, or file storage.</p>
 
   <h3>What if I only use AI tools occasionally throughout the week?</h3>
-  <p>If you only need AI assistance a few times a week, a flat $20 monthly subscription is poor value. Running a free model on your current computer costs zero dollars, while pay-as-you-go API credits typically cost less than $1 per month for light use.</p>
+  <p>If you only need AI assistance a few times a week, a flat $20 monthly subscription is poor value. Running a free model on your current computer costs nothing extra, and pay-as-you-go API access can cost less than a subscription when you use it lightly.</p>
 </section>
 
 <nav class="pager" aria-label="Related guide pages">
